@@ -31,7 +31,7 @@
                         <a class="nav-link" href="/">Dashboard</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">All Posts</a>
+                        <a class="nav-link" href="{{ route('posts.index') }}">All Posts</a>
                     </li>
                 </ul>
             </div>
@@ -41,6 +41,12 @@
     {{-- Page Content --}}
     <main class="py-4">
         <div class="container">
+            @if (session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    @endif
             @yield('content')
         </div>
     </main>
