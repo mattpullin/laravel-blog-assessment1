@@ -11,6 +11,7 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::latest()->get();
+
         return view('posts.index', compact('posts'));
     }
 
@@ -24,6 +25,7 @@ class PostController extends Controller
     public function edit($id)
     {
         $post = Post::findOrFail($id);
+
         return view('posts.edit', compact('post'));
     }
 
@@ -32,8 +34,8 @@ class PostController extends Controller
     {
         // Validation (rubric explicitly rewards this)
         $validated = $request->validate([
-            'title'     => 'required|string|max:50',
-            'content'   => 'required|string',
+            'title' => 'required|string|max:50',
+            'content' => 'required|string',
             'is_active' => 'required|in:Yes,No',
         ], [
             'title.max' => 'The title must not exceed 50 characters.',
@@ -56,7 +58,8 @@ class PostController extends Controller
     public function destroy($id)
     {
         Post::findOrFail($id)->delete();
+
         return redirect()->route('posts.index')
-                         ->with('success', 'Post deleted successfully.');
+            ->with('success', 'Post deleted successfully.');
     }
 }

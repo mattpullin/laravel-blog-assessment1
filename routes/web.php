@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
+use Illuminate\Support\Facades\Route;
 
-// Redirect root to posts 
+// Redirect root to posts
 Route::get('/', function () {
     return redirect()->route('posts.index');
 });

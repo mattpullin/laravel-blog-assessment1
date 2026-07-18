@@ -15,12 +15,12 @@ class PostFactory extends Factory
      *
      * @return array<string, mixed>
      */
-public function definition(): array
-{
-    return [
-        'title'     => fake()->sentence(4),
-        'content'   => fake()->paragraph(3),
-        'is_active' => fake()->randomElement(['Yes', 'No']),
-    ];
-}
+    public function definition(): array
+    {
+        return [
+            'title' => fake()->sentence(4),
+            'content' => fake()->paragraph(3),
+            'is_active' => fake()->randomElement(['Yes', 'No']),
+        ];
+    }
 }
