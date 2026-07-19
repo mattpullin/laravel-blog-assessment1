@@ -32,6 +32,7 @@ class PostController extends Controller
     // POST /save — handle BOTH create and update
     public function save(Request $request)
     {
+        
         // Validation (rubric explicitly rewards this)
         $validated = $request->validate([
             'title' => 'required|string|max:50',
